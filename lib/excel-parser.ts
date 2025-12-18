@@ -1,5 +1,4 @@
 import * as XLSX from 'xlsx'
-import { CityData, SalaryData } from './calculations'
 
 export interface ParsedCityData {
   city_name: string
@@ -19,7 +18,7 @@ export interface ParsedSalaryData {
 /**
  * 解析城市社保标准 Excel 文件
  */
-export function parseCitiesExcel(file: File): ParsedCityData[] {
+export function parseCitiesExcel(file: File): Promise<ParsedCityData[]> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader()
 
@@ -56,7 +55,7 @@ export function parseCitiesExcel(file: File): ParsedCityData[] {
 /**
  * 解析员工工资 Excel 文件
  */
-export function parseSalariesExcel(file: File): ParsedSalaryData[] {
+export function parseSalariesExcel(file: File): Promise<ParsedSalaryData[]> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader()
 
